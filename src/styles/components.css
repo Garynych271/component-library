@@ -1,0 +1,65 @@
+.ui-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; border-radius: var(--radius-sm); font-weight: 650; line-height: 1.2; white-space: nowrap; transition: background .16s, color .16s, border-color .16s, transform .16s; }
+.ui-button:hover:not(:disabled) { transform: translateY(-1px); }
+.ui-button:active:not(:disabled) { transform: translateY(0); }
+.ui-button:disabled { opacity: .5; cursor: not-allowed; }
+.ui-button--sm { min-height: 32px; padding: 6px 11px; font-size: 12px; }
+.ui-button--md { min-height: 38px; padding: 8px 15px; font-size: 13px; }
+.ui-button--lg { min-height: 44px; padding: 10px 19px; font-size: 14px; }
+.ui-button--primary { background: var(--color-primary); color: #fff; box-shadow: 0 3px 8px rgba(87, 72, 213, .17); }
+[data-theme="dark"] .ui-button--primary { color: #171329; }
+.ui-button--primary:hover:not(:disabled) { background: var(--color-primary-hover); }
+.ui-button--secondary { background: var(--color-primary-soft); color: var(--color-primary); }
+.ui-button--secondary:hover:not(:disabled) { background: var(--color-border); }
+.ui-button--outline { border-color: var(--color-border-strong); color: var(--color-text); background: var(--color-surface); }
+.ui-button--outline:hover:not(:disabled) { background: var(--color-surface-muted); border-color: var(--color-primary); }
+.ui-button--ghost { color: var(--color-text-muted); background: transparent; }
+.ui-button--ghost:hover:not(:disabled) { color: var(--color-primary); background: var(--color-primary-soft); }
+.ui-button--danger { background: var(--color-danger); color: #fff; }
+[data-theme="dark"] .ui-button--danger { color: #2d111c; }
+.ui-button--danger:hover:not(:disabled) { filter: brightness(.93); }
+.ui-button__icon, .ui-button__icon svg { width: 15px; height: 15px; display: inline-flex; }
+.ui-spinner { width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: ui-spin .65s linear infinite; }
+@keyframes ui-spin { to { transform: rotate(360deg); } }
+
+.ui-field { display: grid; gap: 7px; width: 100%; }
+.ui-field__label { color: var(--color-text); font-size: 12px; font-weight: 670; }
+.ui-field__control { width: 100%; min-height: 40px; padding: 9px 12px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); color: var(--color-text); background: var(--color-surface); outline: none; font-size: 13px; transition: border-color .15s, box-shadow .15s; }
+.ui-field__control::placeholder { color: var(--color-text-muted); opacity: .85; }
+.ui-field__control:hover:not(:disabled) { border-color: var(--color-primary); }
+.ui-field__control:focus { border-color: var(--color-primary); box-shadow: var(--focus-ring); }
+.ui-field__control:disabled { background: var(--color-surface-muted); color: var(--color-text-muted); opacity: .7; cursor: not-allowed; }
+.ui-field__control--error { border-color: var(--color-danger); }
+.ui-field__control--error:focus { border-color: var(--color-danger); box-shadow: 0 0 0 3px var(--color-danger-soft); }
+.ui-field__message { margin: 0; color: var(--color-text-muted); font-size: 11px; line-height: 1.45; }
+.ui-field__message--error { color: var(--color-danger); }
+.ui-select-wrap { position: relative; }
+.ui-select { appearance: none; padding-right: 34px; cursor: pointer; }
+.ui-select:disabled { cursor: not-allowed; }
+.ui-select__chevron { position: absolute; right: 12px; top: 50%; width: 17px; height: 17px; transform: translateY(-50%); color: var(--color-text-muted); pointer-events: none; }
+
+.ui-badge { display: inline-flex; align-items: center; gap: 6px; width: fit-content; min-height: 23px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.ui-badge__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.ui-badge--neutral { background: var(--color-surface-muted); color: var(--color-text-muted); border: 1px solid var(--color-border); }
+.ui-badge--primary { background: var(--color-primary-soft); color: var(--color-primary); }
+.ui-badge--success { background: var(--color-success-soft); color: var(--color-success); }
+.ui-badge--warning { background: var(--color-warning-soft); color: var(--color-warning); }
+.ui-badge--danger { background: var(--color-danger-soft); color: var(--color-danger); }
+.ui-badge--info { background: var(--color-info-soft); color: var(--color-info); }
+
+.ui-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); box-shadow: var(--shadow-card); overflow: hidden; }
+.ui-card__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 17px 20px 0; }
+.ui-card__title { margin: 0; font-size: 14px; font-weight: 700; }
+.ui-card__description { margin: 4px 0 0; color: var(--color-text-muted); font-size: 12px; line-height: 1.5; }
+.ui-card__body { padding: 20px; }
+.ui-card__footer { padding: 13px 20px; border-top: 1px solid var(--color-border); }
+
+.ui-modal-backdrop { position: fixed; z-index: 100; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; background: rgba(15, 19, 34, .62); backdrop-filter: blur(5px); }
+.ui-modal { width: min(100%, 460px); max-height: min(90vh, 700px); overflow-y: auto; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-modal); }
+.ui-modal__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 23px 25px 0; }
+.ui-modal__title { margin: 0; font-size: 19px; letter-spacing: -.03em; }
+.ui-modal__description { margin: 6px 0 0; color: var(--color-text-muted); font-size: 13px; line-height: 1.55; }
+.ui-modal__close { display: grid; place-items: center; flex: none; width: 30px; height: 30px; margin: -3px -4px 0 0; padding: 5px; border: 0; border-radius: 7px; color: var(--color-text-muted); background: var(--color-surface-muted); }
+.ui-modal__close:hover { color: var(--color-text); background: var(--color-border); }
+.ui-modal__close svg { width: 18px; height: 18px; }
+.ui-modal__body { padding: 22px 25px 25px; }
+.ui-modal__footer { display: flex; justify-content: flex-end; gap: 8px; padding: 16px 25px; border-top: 1px solid var(--color-border); background: var(--color-surface-muted); }
